@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fikee - Study Support</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f2f5; padding-top: 50px; }
+        .box { background: white; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { background: #007bff; color: white; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        /* Hantuutee dhoksuuf */
+        #remote-screen { cursor: none !important; width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Fikee Study Support</h2>
+        <p>Hiriyaan kee si gargaaruuf qophiidha.</p>
+        <button onclick="startSharing()">Screen Share Eegali</button>
+    </div>
+
+    <script src="https://cdn.socket.io"></script>
+    <script>
+        const socket = io('https://fikee-server.onrender.com'); // URL Render asitti galchineerra
+
+        async function startSharing() {
+            try {
+                // Screen Capture eegaluu
+                const stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                document.body.style.cursor = 'none'; // Hantuutee dhoksuuf
+                
+                // Admin-itti room join gochuu
+                socket.emit('join-room', 'study-room-1'); 
+                
+                alert("Connection banameera! Amma hiriyaan kee si gargaaruu danda'a.");
+            } catch (err) {
+                alert("Hayyama dhowwatteetta!");
+            }
+        }
+    </script>
+</body>
+</html>
